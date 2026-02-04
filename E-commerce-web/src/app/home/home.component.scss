@@ -1,0 +1,76 @@
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px;
+  background: linear-gradient(120deg, #f1f8e9, #ffffff);
+}
+
+.hero-content {
+  max-width: 520px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #2e7d32;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.shop-btn {
+  background-color: #ec407a;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 28px;
+}
+
+.discover-btn {
+  border-radius: 30px;
+  padding: 12px 28px;
+}
+
+.hero-image img {
+  width: 420px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* FEATURES */
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 70px;
+  background-color: #f9fdf9;
+}
+
+.feature-card {
+  background: white;
+  padding: 32px;
+  border-radius: 22px;
+  width: 260px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+.feature-card h3 {
+  margin: 14px 0;
+  color: #2e7d32;
+}

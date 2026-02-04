@@ -1,0 +1,72 @@
+<!-- ================= VISITOR ================= -->
+<mat-toolbar *ngIf="!isCustomerLoggedIn && !isAdminLoggedIn"
+             class="floral-navbar">
+
+  <div class="brand">
+    <span class="logo">🌸</span>
+    <span class="brand-name">Flower by Manel</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <button mat-button routerLink="/home">Home</button>
+  <button mat-button routerLink="/order">Track Order</button>
+
+  <button mat-stroked-button class="outline-btn" routerLink="/signup">
+    Register
+  </button>
+
+  <button mat-raised-button class="primary-btn" routerLink="/login">
+    Login
+  </button>
+
+</mat-toolbar>
+
+<!-- ================= ADMIN ================= -->
+<mat-toolbar *ngIf="isAdminLoggedIn"
+             class="floral-navbar">
+
+  <div class="brand">
+    <span class="logo">🌿</span>
+    <span class="brand-name">Flower by Manel · Admin</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <button mat-button routerLink="/admin/dashboard">Dashboard</button>
+  <button mat-button routerLink="/admin/product">Products</button>
+  <button mat-button routerLink="/admin/orders">Orders</button>
+
+  <!--<button mat-button routerLink="/admin/coupons">Coupons</button>-->
+
+  <button mat-raised-button color="warn" (click)="logout()">
+    Logout
+  </button>
+
+</mat-toolbar>
+
+<!-- ================= CUSTOMER ================= -->
+<mat-toolbar *ngIf="isCustomerLoggedIn"
+             class="floral-navbar">
+
+  <div class="brand">
+    <span class="logo">🌷</span>
+    <span class="brand-name">Flower by Manel</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <button mat-button routerLink="/customer/dashboard">Home</button>
+  <button mat-button routerLink="/customer/cart">🛒 Cart</button>
+  <button mat-button routerLink="/customer/my_orders">Orders</button>
+  <button mat-button routerLink="/order">Track Order</button>
+  
+  <!--<button mat-button routerLink="/customer/profile">Profile</button>-->
+
+  <button mat-stroked-button color="warn" (click)="logout()">
+    Logout
+  </button>
+
+</mat-toolbar>
+<app-chatbot></app-chatbot>
+<router-outlet></router-outlet>

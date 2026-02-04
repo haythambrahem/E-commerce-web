@@ -1,0 +1,47 @@
+<div *ngIf="cartItems.length > 0; else emptyCart" class="cart-wrapper">
+  <div class="cart-items-container">
+    <mat-card class="cart-item" *ngFor="let item of cartItems">
+      <div class="cart-item-content">
+        <!-- Image -->
+        <div class="item-image">
+          <img [src]="item.processedImg" alt="{{item.productName}}" />
+        </div>
+
+        <!-- Infos produit -->
+        <div class="item-details">
+          <h3 class="item-name">{{item.productName}}</h3>
+          <p class="item-price">{{item.price}} DT</p>
+
+          <!-- Contrôles quantité -->
+          <div class="quantity-controls">
+            <button mat-mini-fab color="primary" [disabled]="item.quantity < 2" (click)="decreaseQuantity(item.productId)">
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span class="quantity">{{item.quantity}}</span>
+            <button mat-mini-fab color="primary" (click)="increaseQuantity(item.productId)">
+              <mat-icon>add</mat-icon>
+            </button>
+            <button mat-mini-fab color="warn" (click)="deleteItem(item.productId)" matTooltip="Remove from cart">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Totaux -->
+  <div class="cart-summary">
+    <p>Total Amount: <strong>{{order.totalAmount}} DT</strong></p>
+    <p>Amount: <strong>{{order.amount}} DT</strong></p>
+    <p *ngIf="order.couponName">Coupon Applied: <strong>{{order.couponCode}}</strong></p>
+    <button mat-raised-button color="accent" (click)="placeOrder()">Place Order</button>
+  </div>
+</div>
+
+<ng-template #emptyCart>
+  <div class="empty-cart">
+    <mat-icon class="icon">remove_shopping_cart</mat-icon>
+    <span>Your cart is empty.</span>
+  </div>
+</ng-template>

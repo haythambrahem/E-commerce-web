@@ -1,0 +1,17 @@
+<div class="chat-bubble" (click)="toggle()">💬</div>
+
+<div class="chat-window" *ngIf="open">
+  <div class="header">🌸 Flower Assistant</div>
+
+  <div class="messages">
+    <div *ngFor="let msg of messages"
+         [class.user]="msg.sender==='user'"
+         [class.bot]="msg.sender==='bot'">
+      {{ msg.text }}
+    </div>
+  </div>
+
+  <input [(ngModel)]="message"
+         (keyup.enter)="send()"
+         placeholder="Ask me anything..." />
+</div>
